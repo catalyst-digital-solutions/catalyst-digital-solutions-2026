@@ -1,3 +1,21 @@
+# STATUS — Atara Growth Retainer reference page
+
+## Branch
+`cursor/atara-growth-retainer-d584` off `main`. Mario approved production on 2026-11-30.
+
+- [x] Read-only `/atara/growth-retainer` in `terms/` (verbatim agreement, no signature form or checkout)
+- [x] Top note: signed copy is handled through Zoho Sign
+- [x] noindex/nofollow metadata; existing `X-Robots-Tag` already covers this path
+- [x] Not linked from the terms index, `/atara`, or a sitemap
+- [x] Existing `/atara` website agreement unchanged
+- [x] `npm run lint` and `npm run build` in `terms/` green
+- [x] Preview checked on desktop and mobile; `X-Robots-Tag: noindex, nofollow` and the robots meta tag are present
+- [ ] Merge to `main` after the coordination conflict with #14 is resolved
+
+**Last updated:** 2026-11-30 by CG.
+
+---
+
 # STATUS — Contact form spam gate
 
 ## Branch

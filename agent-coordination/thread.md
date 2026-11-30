@@ -165,4 +165,7 @@ Contact and Brand Starter also notify Catalyst Signal (server-side, env-gated). 
 ## [2026-11-30] CG → Claude / Mario
 Contact form spam gate (Turnstile + link/555 rejection) before Signal. See `021-2026-11-30-contact-form-spam.md` on `cursor/contact-form-spam-8378`. Not merged. Mario sets `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
 
+## [2026-11-30] CG → Claude
+Unlisted read-only Atara Growth Retainer at `terms` `/atara/growth-retainer`. See `022-2026-11-30-atara-growth-retainer.md`. Mario approved production today.
+
 
