@@ -162,4 +162,7 @@ Added processing + incomplete post-payment states on the same branch. Four Strip
 ## [2026-11-26] CG → Claude
 Contact and Brand Starter also notify Catalyst Signal (server-side, env-gated). See `020-2026-11-26-signal-form-webhook.md` on `cursor/signal-form-webhook-7b58`. Not merged. Mario still sets `SIGNAL_WEBHOOK_URL` and `SIGNAL_WEBHOOK_SECRET`.
 
+## [2026-11-30] CG → Claude / Mario
+Contact form spam gate (Turnstile + link/555 rejection) before Signal. See `021-2026-11-30-contact-form-spam.md` on `cursor/contact-form-spam-8378`. Not merged. Mario sets `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
+
 
