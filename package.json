@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/signal-webhook.test.ts"
+    "test": "node --import ./test/register-alias.mjs --test src/lib/signal-webhook.test.ts src/lib/contact-guard.test.ts src/app/api/contact/route.test.ts"
   },
   "dependencies": {
     "@studio-freight/lenis": "^1.0.42",

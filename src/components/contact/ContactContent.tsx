@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { contactAbuseError, isReserved555 } from "@/lib/contact-guard";
+import { TURNSTILE_SITE_KEY, TurnstileField } from "@/components/contact/TurnstileField";
 
 /* CDS Contact page — form POSTs to /api/contact. Includes contact/SMS consent,
    honeypot, and per-form tracking. SMS consent collected for A2P 10DLC. */
@@ -42,9 +44,13 @@ type FormState = { name: string; company: string; email: string; phone: string; 
 export default function ContactContent() {
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
+  const [formError, setFormError] = useState("");
   const [agreeContact, setAgreeContact] = useState(false);
   const [agreeSms, setAgreeSms] = useState(false);
   const [botField, setBotField] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const onTurnstileToken = useCallback((token: string) => setTurnstileToken(token), []);
   const [form, setForm] = useState<FormState>({ name: "", company: "", email: "", phone: "", trade: "", tradeOther: "", revenue: "", url: "", challenge: "", source: "", sourceOther: "" });
   const set = (key: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -54,13 +60,23 @@ export default function ContactContent() {
   const phoneProvided = phoneDigits.length > 0;
   const needPhone = agreeSms || phoneProvided;
   const needSms = phoneProvided;
-  const phoneInvalid = needPhone && !validPhone;
+  const reservedPhone = isReserved555(form.phone);
+  const phoneInvalid = (needPhone && !validPhone) || reservedPhone;
   const smsMissing = needSms && !agreeSms;
-  const canSubmit = agreeContact && !phoneInvalid && !smsMissing;
+  const turnstileUnavailable = process.env.NODE_ENV === "production" && !TURNSTILE_SITE_KEY;
+  const turnstileMissing = TURNSTILE_SITE_KEY !== "" && !turnstileToken;
+  const canSubmit = agreeContact && !phoneInvalid && !smsMissing && !turnstileUnavailable && !turnstileMissing;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!canSubmit || status === "submitting") return;
+    const abuse = contactAbuseError(form);
+    if (abuse) {
+      setFormError(abuse);
+      setStatus("error");
+      return;
+    }
+    setFormError("");
     setStatus("submitting");
     try {
       const res = await fetch("/api/contact", {
@@ -73,6 +89,7 @@ export default function ContactContent() {
           consentToContact: agreeContact,
           consentToSms: agreeSms,
           botField,
+          turnstileToken,
           meta: {
             submittedAt: new Date().toISOString(),
             pagePath: typeof window !== "undefined" ? window.location.pathname : "",
@@ -81,10 +98,18 @@ export default function ContactContent() {
           },
         }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const data = (await res.json().catch(() => null)) as { error?: unknown } | null;
+      if (!res.ok) {
+        setFormError(typeof data?.error === "string" ? data.error : "");
+        setStatus("error");
+        setTurnstileReset((n) => n + 1);
+        return;
+      }
       setSubmitted(true);
     } catch {
+      setFormError("");
       setStatus("error");
+      setTurnstileReset((n) => n + 1);
     }
   }
 
@@ -169,8 +194,12 @@ export default function ContactContent() {
                   </label>
                   <label style={labelWrap}>
                     <span style={labelText}>Phone <span style={{ color: "#7f8896", fontWeight: 400 }}>(for a call or text)</span>{needPhone && <span style={{ color: "#b56bff" }}> *</span>}</span>
-                    <input className="contact-field" type="tel" inputMode="tel" value={form.phone} onChange={(e) => setForm((f) => ({ ...f, phone: formatUsPhone(e.target.value) }))} placeholder="(661) 555-0123" aria-invalid={phoneInvalid} style={{ ...fieldBase, border: phoneInvalid ? "1px solid rgba(255,138,138,.6)" : "1px solid rgba(255,255,255,.14)" }} />
-                    {phoneInvalid && <span style={{ fontSize: "12.5px", color: "#ff8a8a" }}>Enter a valid 10-digit U.S. phone number.</span>}
+                    <input className="contact-field" type="tel" inputMode="tel" value={form.phone} onChange={(e) => setForm((f) => ({ ...f, phone: formatUsPhone(e.target.value) }))} placeholder="(661) 321-6789" aria-invalid={phoneInvalid} style={{ ...fieldBase, border: phoneInvalid ? "1px solid rgba(255,138,138,.6)" : "1px solid rgba(255,255,255,.14)" }} />
+                    {phoneInvalid && (
+                      <span style={{ fontSize: "12.5px", color: "#ff8a8a" }}>
+                        {reservedPhone ? "Enter a reachable 10-digit U.S. phone number." : "Enter a valid 10-digit U.S. phone number."}
+                      </span>
+                    )}
                   </label>
                   <label style={labelWrap}>
                     <span style={labelText}>Trade / Specialty</span>
@@ -228,6 +257,11 @@ export default function ContactContent() {
                   {smsMissing && <span style={{ fontSize: "12.5px", color: "#ff8a8a", marginLeft: "28px" }}>Check this to receive texts, or clear the phone number above.</span>}
                 </div>
 
+                <TurnstileField resetSignal={turnstileReset} onToken={onTurnstileToken} />
+                {turnstileUnavailable && (
+                  <p style={{ color: "#ff8a8a", fontSize: "13.5px", lineHeight: 1.6, margin: "12px 0 0" }}>This form is temporarily unavailable. Please call or email us.</p>
+                )}
+
                 <button
                   type="submit"
                   disabled={!canSubmit || status === "submitting"}
@@ -244,7 +278,11 @@ export default function ContactContent() {
                 </p>
                 {status === "error" && (
                   <p style={{ color: "#ff8a8a", fontSize: "13.5px", lineHeight: 1.6, margin: "12px 0 0", textWrap: "pretty" }}>
-                    Something went wrong sending your request. Please call or text <a href="tel:+16618884837" style={{ color: "#00d4ff", textDecoration: "none" }}>(661) 888-4837</a> or email <a href="mailto:info@catalyst-digital-solutions.com" style={{ color: "#00d4ff", textDecoration: "none" }}>info@catalyst-digital-solutions.com</a>.
+                    {formError || (
+                      <>
+                        Something went wrong sending your request. Please call or text <a href="tel:+16618884837" style={{ color: "#00d4ff", textDecoration: "none" }}>(661) 888-4837</a> or email <a href="mailto:info@catalyst-digital-solutions.com" style={{ color: "#00d4ff", textDecoration: "none" }}>info@catalyst-digital-solutions.com</a>.
+                      </>
+                    )}
                   </p>
                 )}
               </form>
