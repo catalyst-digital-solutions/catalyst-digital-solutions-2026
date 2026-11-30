@@ -130,7 +130,11 @@ Class `a.ghost-program-btn`: **purple gradient + glow at rest**; **white backgro
 Requires parent `className="demo-card"` and img `className="demo-thumb-img"`. Hover scrolls the tall screenshot inside a `container-type: size` frame; touch devices get ambient `thumbScroll` animation. Defined in `globals.css`.
 
 ### Contact
-Real delivery via `src/app/api/contact/route.ts` (Resend, or `CONTACT_WEBHOOK_URL` when set). A valid submission also notifies Catalyst Signal when `SIGNAL_WEBHOOK_URL` and `SIGNAL_WEBHOOK_SECRET` are both set. Signal is signed server-side; a failure is logged and does not change the visitor response. The same notice runs from `POST /api/brand-starter`. Form: email, phone, consent/honeypot, trade/source conditionals. Env vars in Vercel + `.env.local` only. Do not commit the Signal secret.
+Real delivery via `src/app/api/contact/route.ts` (Resend, or `CONTACT_WEBHOOK_URL` when set). A valid submission also notifies Catalyst Signal when `SIGNAL_WEBHOOK_URL` and `SIGNAL_WEBHOOK_SECRET` are both set. Signal is signed server-side; a failure is logged and does not change the visitor response. The same notice runs from `POST /api/brand-starter`. Form: email, phone, consent/honeypot, trade/source conditionals, Cloudflare Turnstile. Env vars in Vercel + `.env.local` only. Do not commit the Signal secret or the Turnstile secret.
+
+Spam is rejected before email and before `notifySignal()`: http(s) links in free-text fields other than the Website URL field (`url`), and North American numbers whose area code or exchange is 555. The honeypot (`botField`) is unchanged (silent success, no delivery). Turnstile is verified with siteverify using `TURNSTILE_SECRET_KEY`. The widget uses `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. If the secret is unset in production, the route fails closed and does not notify Signal. Local `next dev` skips Turnstile when the secret is unset.
+
+Set both Turnstile vars on Vercel for Production and Preview. In the Turnstile hostname list add `catalyst-digital-solutions.com` (covers `www` and its subdomains) and `catalyst-digital.solutions`. Turnstile does not accept a `*` wildcard. Do not add `vercel.app`. Add a specific preview hostname when that preview should accept the widget.
 
 ## Sibling repos (do not confuse)
 

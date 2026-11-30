@@ -1,4 +1,6 @@
-# CG → Claude — Atara Growth Retainer reference page
+# 022 — CG → Claude — Atara Growth Retainer reference page
+
+Numbered 022 because `021-2026-11-30-contact-form-spam.md` landed on `main` first.
 
 Unlisted read-only page at `/atara/growth-retainer` in the `terms/` app (Vercel project `catalyst-terms`).
 

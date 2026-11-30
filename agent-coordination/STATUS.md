@@ -9,9 +9,30 @@
 - [x] Not linked from the terms index, `/atara`, or a sitemap
 - [x] Existing `/atara` website agreement unchanged
 - [x] `npm run lint` and `npm run build` in `terms/` green
-- [ ] Preview check, then merge to `main`
+- [x] Preview checked on desktop and mobile; `X-Robots-Tag: noindex, nofollow` and the robots meta tag are present
+- [ ] Merge to `main` after the coordination conflict with #14 is resolved
 
 **Last updated:** 2026-11-30 by CG.
+
+---
+
+# STATUS — Contact form spam gate
+
+## Branch
+`cursor/contact-form-spam-8378` off `main` — **do not merge to `main` / prod without Mario OK**
+
+- [x] `/api/contact` rejects http(s) links in free-text fields other than Website URL
+- [x] `/api/contact` rejects NANP 555 area codes and 555 exchanges (including 202-555-1073)
+- [x] Cloudflare Turnstile widget on `/contact`; siteverify runs before email and before `notifySignal()`
+- [x] Production with `TURNSTILE_SECRET_KEY` unset fails closed (no Signal lead)
+- [x] Honeypot kept
+- [x] Tests cover the Nov 28 Maria Demo payload, Turnstile failure, and a valid notify
+- [ ] Mario: set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` on Vercel (Production and Preview)
+- [ ] Mario: Turnstile hostnames — `catalyst-digital-solutions.com` and `catalyst-digital.solutions`. Add a specific preview hostname if that preview should accept the widget. Do not add `vercel.app`.
+- [ ] Merge → main + prod (Mario explicit OK only)
+
+**Blockers:** Turnstile env vars are unset until Mario adds them. Until then production rejects contact submits and does not page Signal.
+**Last updated:** 2026-11-30 by CG — contact spam gate on the branch only.
 
 ---
 

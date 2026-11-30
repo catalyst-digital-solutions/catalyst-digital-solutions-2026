@@ -16,10 +16,29 @@
  * both SIGNAL_WEBHOOK_URL and SIGNAL_WEBHOOK_SECRET are set. That call is
  * extra: a Signal failure does not change the response from the path above.
  *
+ * Spam gates run first, and a rejection does not email or notify Signal:
+ *   - honeypot (`botField`) still pretends success and delivers nothing
+ *   - http(s) links in free-text fields other than Website URL (`url`)
+ *   - North American 555 area codes and 555 exchanges
+ *   - Cloudflare Turnstile (`turnstileToken`), verified at siteverify
+ *
+ * Turnstile env (set on Vercel for Production and Preview; never commit values):
+ *   NEXT_PUBLIC_TURNSTILE_SITE_KEY  browser widget site key
+ *   TURNSTILE_SECRET_KEY            server-only siteverify secret
+ * If TURNSTILE_SECRET_KEY is unset in production, the request is rejected and
+ * Signal is not called. Local `next dev` skips Turnstile when the secret is unset.
+ * In the Turnstile widget hostname list add catalyst-digital-solutions.com
+ * (covers www and its subdomains) and catalyst-digital.solutions. Turnstile
+ * does not accept a `*` wildcard. Do not add vercel.app — that would allow
+ * every Vercel subdomain. Add a specific preview hostname when that preview
+ * should accept leads.
+ *
  * Add new forms by POSTing here with a different `formId`/`formName`.
  */
 
+import { contactAbuseError } from "@/lib/contact-guard";
 import { notifySignal, type SignalLead } from "@/lib/signal-webhook";
+import { clientIp, verifyTurnstile } from "@/lib/turnstile";
 
 export const dynamic = "force-dynamic"; // never cache; always run at request time
 
@@ -33,6 +52,7 @@ type Payload = Record<string, unknown> & {
   email?: string;
   botField?: string;
   consentToContact?: boolean;
+  turnstileToken?: string;
   meta?: Record<string, unknown>;
 };
 
@@ -132,6 +152,18 @@ export async function POST(request: Request) {
   }
   if (hasPhone && !smsConsent) {
     return Response.json({ ok: false, error: "SMS consent is required when a phone number is provided." }, { status: 422 });
+  }
+
+  const abuseError = contactAbuseError(b);
+  if (abuseError) {
+    return Response.json({ ok: false, error: abuseError }, { status: 422 });
+  }
+
+  // Turnstile before every notification. A failed or skipped-in-production
+  // check must not start Signal, Resend, or the contact webhook.
+  const turnstile = await verifyTurnstile(b.turnstileToken, clientIp(request));
+  if (!turnstile.ok) {
+    return Response.json({ ok: false, error: turnstile.error }, { status: turnstile.status });
   }
 
   const { text: emailText, html, subject } = buildEmail(body);
