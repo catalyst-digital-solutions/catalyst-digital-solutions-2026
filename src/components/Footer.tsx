@@ -9,7 +9,6 @@ const PAGES = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Quick Wins", href: "/quick-wins" },
-  { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 

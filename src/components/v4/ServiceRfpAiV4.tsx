@@ -80,7 +80,7 @@ export default function ServiceRfpAiV4() {
 
     <div style={{marginTop:'26px'}}>
       <button type="button" data-expand-toggle="true" style={{display:'inline-flex',alignItems:'center',gap:'9px',fontFamily:'\'Inter\',sans-serif',fontSize:'14px',fontWeight:'600',color:'#00d4ff',background:'none',border:'none',padding:'0',cursor:'pointer',textAlign:'left'}}><span style={{fontSize:'16px',lineHeight:'1'}}>⊕</span> How do I get this?</button>
-      <div data-expand-panel="true" hidden style={{marginTop:'14px',maxWidth:'720px',background:'rgba(255,255,255,.03)',border:'1px solid rgba(255,255,255,.09)',borderLeft:'2px solid #00d4ff',borderRadius:'0 12px 12px 0',padding:'16px 20px',animation:'panelIn .3s ease'}}><p style={{fontSize:'14px',color:'#9aa3b0',lineHeight:'1.7',margin:'0',textWrap:'pretty'}}>Construction RFP AI runs standalone at <span style={{color:'rgb(250, 250, 250)',fontWeight:'600'}}>$497/mo</span>, or it's included free as part of the <a href="/pricing" className="scp7" style={{color:'rgb(0, 212, 255)',textDecoration:'none',fontWeight:'600'}}>Landmark Program</a>.</p></div>
+      <div data-expand-panel="true" hidden style={{marginTop:'14px',maxWidth:'720px',background:'rgba(255,255,255,.03)',border:'1px solid rgba(255,255,255,.09)',borderLeft:'2px solid #00d4ff',borderRadius:'0 12px 12px 0',padding:'16px 20px',animation:'panelIn .3s ease'}}><p style={{fontSize:'14px',color:'#9aa3b0',lineHeight:'1.7',margin:'0',textWrap:'pretty'}}>Construction RFP AI runs standalone at <span style={{color:'rgb(250, 250, 250)',fontWeight:'600'}}>$497/mo</span>, or it's included free as part of the <span style={{color:'rgb(0, 212, 255)',fontWeight:'600'}}>Landmark Program</span>.</p></div>
     </div>
   </div>
 </section>

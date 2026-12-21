@@ -171,10 +171,10 @@ export default function QuickWinsContent() {
             <h2 style={cardH2}>Stop hunting for bids. Let them find you.</h2>
             {priceRow("$497", "/mo")}
             <p style={bodyP}>The same AI that powers our top-tier clients&apos; bid pipeline &mdash; monitoring thousands of public bid portals 24/7, filtered to your trade and geography, delivered straight to your inbox. This is the fastest way to see what Catalyst can do, because the results show up as literal opportunities in your inbox within days.</p>
-            <AccordionTrigger color="#b56bff" hoverColor="#d9b3ff" open={open1} onToggle={() => setOpen1((v) => !v)}>Is this the same as the Construction RFP AI on the pricing page?</AccordionTrigger>
+            <AccordionTrigger color="#b56bff" hoverColor="#d9b3ff" open={open1} onToggle={() => setOpen1((v) => !v)}>Is this the same as the Construction RFP AI in the Landmark program?</AccordionTrigger>
             {open1 && (
               <AccordionPanel>
-                Yes &mdash; same tool. This is the on-ramp; the <Link href="/pricing" style={{ color: "#00d4ff", textDecoration: "none", borderBottom: "1px solid rgba(0,212,255,.4)" }}>Landmark tier</Link> includes it free once you&apos;re ready to go all-in.
+                Yes &mdash; same tool. This is the on-ramp; the Landmark tier includes it free once you&apos;re ready to go all-in.
               </AccordionPanel>
             )}
             <Link href="/contact" style={{ ...primaryCta }}>Start Finding Bids</Link>
@@ -313,9 +313,6 @@ export default function QuickWinsContent() {
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "16px", marginTop: "10px" }}>
             <Link href="/contact" className="cta-full" style={{ ...primaryCta, fontSize: "16px", padding: "16px 30px" }}>
               Book a 15-Minute Call <span style={{ fontSize: "18px" }}>&rarr;</span>
-            </Link>
-            <Link href="/pricing" className="cta-full" style={{ ...ghostCta, fontSize: "16px", padding: "16px 28px", border: "1px solid rgba(255,255,255,.18)" }}>
-              See the Full Plans <span style={{ fontSize: "18px" }}>&rarr;</span>
             </Link>
           </div>
         </div>

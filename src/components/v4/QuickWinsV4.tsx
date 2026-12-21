@@ -55,9 +55,9 @@ export default function QuickWinsV4() {
         <span style={{fontSize:'13.5px',color:'#7f8896'}}>/mo</span>
       </div>
       <p style={{fontSize:'14.5px',color:'#c8c8c8',lineHeight:'1.7',margin:'0',flex:'1',textWrap:'pretty'}}>The same AI that powers our top-tier clients' bid pipeline — monitoring thousands of public bid portals 24/7, filtered to your trade and geography, delivered straight to your inbox. This is the fastest way to see what Catalyst can do, because the results show up as literal opportunities in your inbox within days.</p>
-      <button data-expand-toggle="true" style={{display:'inline-flex',alignItems:'center',gap:'7px',background:'none',border:'none',padding:'0',fontFamily:'\'Inter\',sans-serif',fontSize:'13px',fontWeight:'600',color:'#b56bff',cursor:'pointer',textAlign:'left'}}><span style={{fontSize:'15px',lineHeight:'1'}}>⊕</span> Is this the same as the Construction RFP AI on the pricing page?</button>
+      <button data-expand-toggle="true" style={{display:'inline-flex',alignItems:'center',gap:'7px',background:'none',border:'none',padding:'0',fontFamily:'\'Inter\',sans-serif',fontSize:'13px',fontWeight:'600',color:'#b56bff',cursor:'pointer',textAlign:'left'}}><span style={{fontSize:'15px',lineHeight:'1'}}>⊕</span> Is this the same as the Construction RFP AI in the Landmark program?</button>
       <div data-expand-panel="true" hidden style={{borderLeft:'2px solid #8000ff',padding:'4px 0 4px 16px',animation:'panelIn .35s cubic-bezier(.4,0,.2,1)'}}>
-          <p style={{fontSize:'13.5px',color:'#c8c8c8',lineHeight:'1.7',margin:'0',textWrap:'pretty'}}>Yes — same tool. This is the on-ramp; the <a href="/pricing#landmark" style={{color:'#00d4ff',textDecoration:'none',borderBottom:'1px solid rgba(0,212,255,.4)'}}>Landmark tier</a> includes it free once you're ready to go all-in.</p>
+          <p style={{fontSize:'13.5px',color:'#c8c8c8',lineHeight:'1.7',margin:'0',textWrap:'pretty'}}>Yes — same tool. This is the on-ramp; the Landmark tier includes it free once you're ready to go all-in.</p>
         </div>
       <a href="/contact" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:'9px',minHeight:'48px',fontFamily:'\'Inter\',sans-serif',fontSize:'15px',fontWeight:'600',color:'#fff',background:'linear-gradient(135deg,#8000ff,#5600ab)',border:'none',padding:'14px 22px',borderRadius:'11px',boxShadow:'0 10px 34px rgba(128,0,255,.4)',textDecoration:'none'}}>Start Finding Bids</a>
     </div>
@@ -210,7 +210,6 @@ export default function QuickWinsV4() {
     <p style={{fontSize:'clamp(15.5px,1.1vw,17px)',color:'#c8c8c8',lineHeight:'1.7',margin:'0',textWrap:'pretty'}}>Tell us your biggest problem right now. We'll tell you — straight — which Quick Win actually fixes it.</p>
     <div style={{display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'16px',marginTop:'10px'}}>
       <a href="/contact" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:'10px',minHeight:'48px',fontFamily:'\'Inter\',sans-serif',fontSize:'16px',fontWeight:'600',color:'#fff',background:'linear-gradient(135deg,#8000ff,#5600ab)',border:'none',padding:'16px 30px',borderRadius:'11px',boxShadow:'0 10px 34px rgba(128,0,255,.4)',cursor:'pointer',textDecoration:'none'}}>Book a 15-Minute Call <span style={{fontSize:'18px'}}>→</span></a>
-      <a href="/pricing" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:'10px',minHeight:'48px',fontFamily:'\'Inter\',sans-serif',fontSize:'16px',fontWeight:'600',color:'#fafafa',background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.18)',padding:'16px 28px',borderRadius:'11px',cursor:'pointer',textDecoration:'none'}}>See the Full Plans <span style={{fontSize:'18px'}}>→</span></a>
     </div>
   </div>
 </section>

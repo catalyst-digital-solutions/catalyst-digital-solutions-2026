@@ -26,6 +26,17 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async headers() {
+    const noIndex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [
+      { source: "/pricing", headers: noIndex },
+      { source: "/pricing/:path*", headers: noIndex },
+      { source: "/trades", headers: noIndex },
+      { source: "/trades/:path*", headers: noIndex },
+      { source: "/getbranded", headers: noIndex },
+      { source: "/getbranded/:path*", headers: noIndex },
+    ];
+  },
   // Preserve child-zone analytics and legacy deep links served through the parent domain.
   async rewrites() {
     return [

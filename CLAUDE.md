@@ -6,7 +6,7 @@ Guidance for agents working in this repository. **This file is current state onl
 
 **Catalyst Digital Solutions (CDS)** — the agency’s own marketing site for a construction-niche *revenue-growth* company (not a generic marketing agency). Owner: **Mario Garza**, Bakersfield CA.
 
-- **Production:** https://catalyst-digital-solutions.com (also `www` and `catalyst-digital.solutions`). Trades offer: https://getbranded.catalyst-digital-solutions.com (also `/trades` on the main domain).
+- **Production:** https://catalyst-digital-solutions.com (also `www` and `catalyst-digital.solutions`). The Super J / getbranded campaign is **not** served from this site.
 - **Vercel:** project `catalyst-digital-solutions-2026`, team `catalyst-digital-solutions-projects`
 - **Canonical email (sitewide):** `info@catalyst-digital-solutions.com`
 - **Phone (NAP / RingCentral):** `(661) 888-4837` — `tel:+16618884837` (do not reintroduce `(661) 535-9927`)
@@ -97,7 +97,6 @@ Thin `src/app/**/page.tsx` files import v4 page bodies from `src/components/v4/*
 | `/services/content` | `ServiceContentV4.tsx` |
 | `/services/automation` | `ServiceAutomationV4.tsx` |
 | `/services/rfp-ai` | `ServiceRfpAiV4.tsx` |
-| `/pricing` | `PricingV4.tsx` (`#tiers`, `#foundation`, `#framework`, `#landmark`) |
 | `/quick-wins` | `QuickWinsV4.tsx` (live; `quick-wins/QuickWinsContent.tsx` is legacy) |
 | `/contact` | `ContactContent.tsx` + `POST /api/contact` (Resend) |
 | `/privacy`, `/terms` | Legal pages (A2P/SMS language included) |
@@ -105,10 +104,10 @@ Thin `src/app/**/page.tsx` files import v4 page bodies from `src/components/v4/*
 ### Homepage
 `HomeV4` is the live homepage (single client component assembling sections). Demo site cards use class `demo-card` + image class `demo-thumb-img` for hover scroll-through previews.
 
-### Pricing (`PricingV4.tsx`)
-- Foundation card lists capabilities only (no “No X” exclusion bullets).
-- Framework must **not** claim Speed-to-Lead or 5-Star Autopilot until Twilio infrastructure is live.
-- Landmark may list client-facing `24/7 AI Voice Agent` as a **product** feature — do not claim Catalyst’s own after-hours phone line is AI-covered (it is not deployed).
+### Pricing (archived)
+- The live `/pricing` route is removed. Source is retained in `_archived/pricing/` (`page.tsx`, `PricingV4.tsx`, `PricingFAQ.tsx`) with a restore note.
+- Do not re-link `/pricing` from nav, footer, or CTAs unless Mario asks to restore the page.
+- `next.config.ts` sends `X-Robots-Tag: noindex, nofollow` for `/pricing` and `/pricing/:path*`.
 
 ### Quick Wins credit
 Leak Finder `$497` credits in full toward first month on any monthly program or a custom website build **within 60 days** of report delivery. Builds: client owns them; monthly onboarding wires them in (no rebuild). Fine-print ⊕ panel documents one-credit / no ad-spend rules.
@@ -124,13 +123,13 @@ Leak Finder `$497` credits in full toward first month on any monthly program or 
 - “See the work” → `#work` on the demo gallery section
 
 ### Program tier CTAs (SEO / Google Reviews / Automation)
-Class `a.ghost-program-btn`: **purple gradient + glow at rest**; **white background / black text on hover**. Links to `/pricing#foundation|framework|landmark`.
+The former `a.ghost-program-btn` links to `/pricing#foundation|framework|landmark` were removed with the live pricing page, and the unused button styles were removed from `globals.css`.
 
 ### Demo card scroll
 Requires parent `className="demo-card"` and img `className="demo-thumb-img"`. Hover scrolls the tall screenshot inside a `container-type: size` frame; touch devices get ambient `thumbScroll` animation. Defined in `globals.css`.
 
 ### Contact
-Real delivery via `src/app/api/contact/route.ts` (Resend, or `CONTACT_WEBHOOK_URL` when set). A valid submission also notifies Catalyst Signal when `SIGNAL_WEBHOOK_URL` and `SIGNAL_WEBHOOK_SECRET` are both set. Signal is signed server-side; a failure is logged and does not change the visitor response. The same notice runs from `POST /api/brand-starter`. Form: email, phone, consent/honeypot, trade/source conditionals, Cloudflare Turnstile. Env vars in Vercel + `.env.local` only. Do not commit the Signal secret or the Turnstile secret.
+Real delivery via `src/app/api/contact/route.ts` (Resend, or `CONTACT_WEBHOOK_URL` when set). A valid submission also notifies Catalyst Signal when `SIGNAL_WEBHOOK_URL` and `SIGNAL_WEBHOOK_SECRET` are both set. Signal is signed server-side; a failure is logged and does not change the visitor response. Form: email, phone, consent/honeypot, trade/source conditionals, Cloudflare Turnstile. Env vars in Vercel + `.env.local` only. Do not commit the Signal secret or the Turnstile secret.
 
 Spam is rejected before email and before `notifySignal()`: http(s) links in free-text fields other than the Website URL field (`url`), and North American numbers whose area code or exchange is 555. The honeypot (`botField`) is unchanged (silent success, no delivery). Turnstile is verified with siteverify using `TURNSTILE_SECRET_KEY`. The widget uses `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. If the secret is unset in production, the route fails closed and does not notify Signal. Local `next dev` skips Turnstile when the secret is unset.
 
@@ -140,20 +139,9 @@ Set both Turnstile vars on Vercel for Production and Preview. In the Turnstile h
 
 Under `catalyst-companies-and-domains/`, `construction1–5-catalyst-demos` are **separate demo contractor sites** (Apex, Holloway, Monolith, Voltaic, Meridian) linked from this site. **This repo is the main CDS site.**
 
-## Getbranded offer (`/trades`)
+## Getbranded / Super J (disconnected)
 
-Standalone cold-outbound funnel for HVAC / refrigeration / plumbing brand+website package. **Not linked from main-site nav.**
-
-- **URLs:** `https://catalyst-digital-solutions.com/trades` and **`https://getbranded.catalyst-digital-solutions.com`** (host rewrite via `src/proxy.ts` → `/trades`)
-- **DNS:** Namecheap CNAME `getbranded` → `cname.vercel-dns.com` (Vercel project already has the domain attached)
-- **Component:** `src/components/trades/TradesOfferLanding.tsx`
-- **Assets:** `public/assets/trades/` — Super J proof gallery (identity v2, socials, avatar guidelines v2, character 3-pose row, mark carousel, wrap, flatlay v2, OG). Mark carousel slides: `j-shield-emblem-social_*` + `j-shield-emblem-*-bg.webp`. Character poses: `mascot-thumbs-up.jpeg`, `mascot-arms-crossed.jpeg`, `super-j-pointing-pose.png`. Identity: `super-j-brand-identity-system-v2.jpg`. Avatars: `super-j-social-avatar-guidelines-v2.webp`. Flatlay: `super-j-flatlay-v2.jpg`. OG: `super-j-opengraph-image.png`. Favicon: `j-shield-emblem_circle-favicon.png` (wired in `src/app/trades/page.tsx` metadata). Source: Super J `public/brand/`.
-- **Slot counter:** edit `SLOTS_SOLD` only in `src/config/slots.ts` (0–10). Super J live link: `SUPER_J_IS_LIVE` + `SUPER_J_URL`
-- **Before next push — Mario:** add **first-come, first-served** language on the offer (intended, not shipped yet).
-- **Before committing timeline claims:** reconcile **“30 days to launch”** vs capacity of **~one package/week**. Those conflict if 10 people book in a burst — decide real queue math (e.g. 30 days from start of their slot, not calendar-from-payment for everyone) before leaning harder on either line.
-- **CTA:** Cal.com 20-min everywhere. Header/footer: logo → main site; Privacy/Terms absolute to main site; phone `(661) 888-4837`; email `hello@catalyst-digital.solutions` on this page
-- **DNS for getbranded:** subdomain is already attached in Vercel to this project, but Namecheap still has **no record** (`NXDOMAIN`). Add at Namecheap → Advanced DNS for `catalyst-digital-solutions.com`: **CNAME** host `getbranded` → `cname.vercel-dns.com` (or **A** `getbranded` → `76.76.21.21`). Do not change apex nameservers unless migrating the whole domain to Vercel DNS.
-- **Copy/layout notes (live):** Construction demos grid = **2 columns** tablet/desktop, **1 column** mobile (`trades-demo-grid`). Demo thumbs are 1600×1139 from Super J `public/construction-website-demos/` (`01-apex`…`05-meridian`); Image `sizes` must stay ~50vw (not 20vw) or Next serves soft/upscaled assets. Package section: ⊕ “Where did we get these numbers?” under the intro body expands the agency-ownership callout + value tally + typical/your price (trigger stays at the bottom of that block). Package purple card = full offer block from slots. Price ladder under that card. Demos above The Package. Gallery order: identity → socials → avatars → character poses → mark carousel → wrap → flatlay → OG. FAQ “What happens after I pay?” holds the 30-day steps. Final CTA above FAQs: “How does your brand compare?” README in `branding-and-website-landing-page/` supersedes the PRD where they conflict; Mario’s live edits take priority after ship
+This repo no longer serves `/trades`, `/getbranded`, or Super J campaign pages. Source is retained in `_archived/trades/`. `getbranded.catalyst-digital-solutions.com` and `https://superjrefrigeration.com` are separate Vercel projects — do not change those from this repo.
 
 ## Known open items
 

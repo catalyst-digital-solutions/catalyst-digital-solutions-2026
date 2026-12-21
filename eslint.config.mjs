@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "terms/**",
     // Isolated private-checkout app (separate Vercel project)
     "start/**",
+    // Retained source that is no longer routed on the live site
+    "_archived/**",
   ]),
 ]);
 

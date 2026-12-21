@@ -48,9 +48,6 @@ export default function ServiceAdvertisingV4() {
     <div style={{display:'flex',flexWrap:'wrap',alignItems:'flex-start',gap:'clamp(28px,4vw,64px)',marginTop:'clamp(32px,4vw,48px)'}}>
       <div style={{flex:'1 1 420px',minWidth:'290px'}}>
         <p style={{fontSize:'clamp(15.5px,1.2vw,18px)',color:'#c8c8c8',lineHeight:'1.75',margin:'0',maxWidth:'620px',textWrap:'pretty'}}><span style={{color:'#fafafa',fontWeight:'600'}}>Your ad budget goes straight to Meta or Google. </span><span style={{fontWeight:'700',background:'linear-gradient(100deg,#00d4ff 0%,#7fb0ff 45%,#b56bff 100%)',WebkitBackgroundClip:'text',backgroundClip:'text',color:'transparent'}}>We never mark it up.</span> You pay us to manage it, not to pad it. Foundation, Framework, and Landmark build your presence, and it keeps working for years. Advertising is layered on top, for whoever wants leads flowing now while that asset builds.</p>
-        <div style={{marginTop:'30px'}}>
-          <a href="/pricing" className="cta-full" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:'10px',minHeight:'50px',fontFamily:'\'Inter\',sans-serif',fontSize:'16px',fontWeight:'600',color:'#fafafa',background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.2)',padding:'16px 28px',borderRadius:'11px',cursor:'pointer',textDecoration:'none'}}>See the three programs <span style={{fontSize:'18px'}}>→</span></a>
-        </div>
       </div>
       <div style={{flex:'1 1 380px',minWidth:'290px',display:'flex',flexDirection:'column',gap:'12px'}}>
         <div style={{display:'flex',alignItems:'center',gap:'10px',flexWrap:'wrap'}}>
