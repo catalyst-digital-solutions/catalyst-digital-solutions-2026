@@ -348,30 +348,29 @@ export default function HomeV4() {
       <p style={{fontSize:'clamp(16px,1.2vw,19px)',color:'#c8c8c8',lineHeight:'1.6',margin:'20px auto 0',maxWidth:'640px',textWrap:'pretty'}}>Three separate monthly options, depending on how fast you want to scale (and your budget). Each improves upon the previous program.</p>
     </div>
     <div style={{display:'flex',flexWrap:'wrap',alignItems:'stretch',gap:'clamp(16px,2vw,24px)',marginTop:'clamp(48px,6vw,72px)'}}>
-      <a href="/pricing#tiers" style={{flex:'1 1 300px',minWidth:'270px',display:'flex',flexDirection:'column',textDecoration:'none',background:'linear-gradient(180deg,#0c1016,#090c11)',border:'1px solid rgba(255,255,255,.1)',borderRadius:'20px',padding:'clamp(26px,2.8vw,38px)',boxShadow:'0 24px 60px rgba(0,0,0,.4)',transition:'transform .3s ease,border-color .3s ease,box-shadow .3s ease'}}>
+      <div style={{flex:'1 1 300px',minWidth:'270px',display:'flex',flexDirection:'column',background:'linear-gradient(180deg,#0c1016,#090c11)',border:'1px solid rgba(255,255,255,.1)',borderRadius:'20px',padding:'clamp(26px,2.8vw,38px)',boxShadow:'0 24px 60px rgba(0,0,0,.4)'}}>
         <div style={{fontFamily:'\'JetBrains Mono\',monospace',fontSize:'11px',letterSpacing:'2px',color:'#7f8896',marginBottom:'14px'}}>STAGE 1</div>
         <div style={{fontFamily:'\'Bebas Neue\',sans-serif',fontSize:'clamp(28px,2.6vw,38px)',letterSpacing:'1.5px',textTransform:'uppercase',color:'#fafafa',lineHeight:'1'}}>Foundation</div>
         <div style={{fontFamily:'\'JetBrains Mono\',monospace',fontSize:'13px',letterSpacing:'1px',color:'#00d4ff',marginTop:'10px'}}>$1,497/mo</div>
         <p style={{fontSize:'15px',color:'#c8c8c8',lineHeight:'1.65',margin:'18px 0 0',textWrap:'pretty'}}>For the shop that needs to look legit and get found.</p>
-      </a>
-      <a href="/pricing#tiers" style={{flex:'1 1 300px',minWidth:'270px',display:'flex',flexDirection:'column',textDecoration:'none',position:'relative',background:'linear-gradient(135deg,rgba(128,0,255,.16),rgba(12,16,22,.92) 60%),linear-gradient(180deg,#0c1016,#090c11)',border:'1px solid rgba(128,0,255,.5)',borderRadius:'20px',padding:'clamp(26px,2.8vw,38px)',boxShadow:'0 30px 80px rgba(0,0,0,.5),0 0 50px rgba(128,0,255,.16)',transition:'transform .3s ease,border-color .3s ease,box-shadow .3s ease'}}>
+      </div>
+      <div style={{flex:'1 1 300px',minWidth:'270px',display:'flex',flexDirection:'column',position:'relative',background:'linear-gradient(135deg,rgba(128,0,255,.16),rgba(12,16,22,.92) 60%),linear-gradient(180deg,#0c1016,#090c11)',border:'1px solid rgba(128,0,255,.5)',borderRadius:'20px',padding:'clamp(26px,2.8vw,38px)',boxShadow:'0 30px 80px rgba(0,0,0,.5),0 0 50px rgba(128,0,255,.16)'}}>
         <div style={{position:'absolute',top:'-13px',left:'50%',transform:'translateX(-50%)',fontFamily:'\'JetBrains Mono\',monospace',fontSize:'10.5px',letterSpacing:'2px',textTransform:'uppercase',color:'#fff',background:'linear-gradient(135deg,#8000ff,#5600ab)',borderRadius:'100px',padding:'6px 16px',whiteSpace:'nowrap',boxShadow:'0 8px 24px rgba(128,0,255,.4)'}}>★ Most builders start here</div>
         <div style={{fontFamily:'\'JetBrains Mono\',monospace',fontSize:'11px',letterSpacing:'2px',color:'#b56bff',marginBottom:'14px'}}>STAGE 2</div>
         <div style={{fontFamily:'\'Bebas Neue\',sans-serif',fontSize:'clamp(28px,2.6vw,38px)',letterSpacing:'1.5px',textTransform:'uppercase',color:'#fafafa',lineHeight:'1'}}>Framework</div>
         <div style={{fontFamily:'\'JetBrains Mono\',monospace',fontSize:'13px',letterSpacing:'1px',color:'#00d4ff',marginTop:'10px'}}>$2,997/mo</div>
         <p style={{fontSize:'15px',color:'#c8c8c8',lineHeight:'1.65',margin:'18px 0 0',textWrap:'pretty'}}>For the shop ready to fill its own pipeline instead of waiting on referrals.</p>
-      </a>
-      <a href="/pricing#tiers" style={{flex:'1 1 300px',minWidth:'270px',display:'flex',flexDirection:'column',textDecoration:'none',background:'linear-gradient(180deg,#0c1016,#090c11)',border:'1px solid rgba(255,255,255,.1)',borderRadius:'20px',padding:'clamp(26px,2.8vw,38px)',boxShadow:'0 24px 60px rgba(0,0,0,.4)',transition:'transform .3s ease,border-color .3s ease,box-shadow .3s ease'}}>
+      </div>
+      <div style={{flex:'1 1 300px',minWidth:'270px',display:'flex',flexDirection:'column',background:'linear-gradient(180deg,#0c1016,#090c11)',border:'1px solid rgba(255,255,255,.1)',borderRadius:'20px',padding:'clamp(26px,2.8vw,38px)',boxShadow:'0 24px 60px rgba(0,0,0,.4)'}}>
         <div style={{fontFamily:'\'JetBrains Mono\',monospace',fontSize:'11px',letterSpacing:'2px',color:'#7f8896',marginBottom:'14px'}}>STAGE 3</div>
         <div style={{fontFamily:'\'Bebas Neue\',sans-serif',fontSize:'clamp(28px,2.6vw,38px)',letterSpacing:'1.5px',textTransform:'uppercase',color:'#fafafa',lineHeight:'1'}}>Landmark</div>
         <div style={{fontFamily:'\'JetBrains Mono\',monospace',fontSize:'13px',letterSpacing:'1px',color:'#00d4ff',marginTop:'10px'}}>$7,997/mo</div>
         <p style={{fontSize:'15px',color:'#c8c8c8',lineHeight:'1.65',margin:'18px 0 0',textWrap:'pretty'}}>For the shop that wants to own its market and run as hands-off as possible.</p>
-      </a>
+      </div>
     </div>
     <div style={{display:'flex',flexWrap:'wrap',alignItems:'center',justifyContent:'space-between',gap:'18px',marginTop:'clamp(28px,3.5vw,40px)'}}>
       <p style={{fontSize:'clamp(15.5px,1.2vw,18px)',fontWeight:'600',color:'#fafafa',margin:'0',textWrap:'pretty'}}>Not sure which fits? Give us a call at <a href="tel:+16618884837" style={{color:'#00d4ff',textDecoration:'none'}}>(661) 888-4837</a>.</p>
       <div style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:'12px'}}>
-        <a href="/pricing#tiers" style={{display:'inline-flex',alignItems:'center',gap:'10px',minHeight:'48px',fontFamily:'\'Inter\',sans-serif',fontSize:'16px',fontWeight:'600',color:'#fafafa',background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.18)',padding:'14px 28px',borderRadius:'11px',cursor:'pointer',textDecoration:'none'}}>See all programs and features <span style={{fontSize:'18px'}}>→</span></a>
         <a href="https://cal.com/catalystdigitalsolutions/20min" target="_blank" rel="noopener" className="cta-full" style={{display:'inline-flex',alignItems:'center',gap:'10px',minHeight:'48px',fontFamily:'\'Inter\',sans-serif',fontSize:'16px',fontWeight:'700',color:'#fff',background:'linear-gradient(135deg,#8000ff,#5600ab)',border:'none',padding:'14px 28px',borderRadius:'11px',boxShadow:'0 8px 28px rgba(128,0,255,.35)',cursor:'pointer',textDecoration:'none'}}>Book a short meeting <span style={{fontSize:'18px'}}>→</span></a>
       </div>
     </div>

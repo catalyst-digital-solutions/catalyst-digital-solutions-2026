@@ -1,3 +1,21 @@
+# STATUS — Remove live pricing page and Super J / trades connections
+
+## Branch
+`cursor/remove-pricing-superj-da65` off `main` — **do not merge to `main` / prod without Mario OK**
+
+- [x] Pricing source retained in `_archived/pricing/` with restore notes
+- [x] Live `/pricing` route removed; nav, footer, CTAs, and in-page `/pricing` links removed
+- [x] `next.config.ts` sends `X-Robots-Tag: noindex, nofollow` for `/pricing`, `/trades`, and `/getbranded` (and subpaths)
+- [x] `/trades`, `/getbranded` rewrite (`src/proxy.ts`), Brand Starter API, Super J assets, and main-site campaign links archived or removed
+- [x] `getbranded.catalyst-digital-solutions.com` and `https://superjrefrigeration.com` left untouched (separate Vercel projects)
+- [x] `terms/` and `start/` left untouched
+- [x] `npm test` 17/17 and `npm run build` green; `/pricing`, `/trades`, `/getbranded` return 404 + noindex
+- [ ] Merge → main + prod (Mario explicit OK only)
+
+**Last updated:** 2026-12-21 by CG — pricing archived; Super J / trades disconnected from this site.
+
+---
+
 # STATUS — Atara Growth Retainer reference page
 
 ## Branch

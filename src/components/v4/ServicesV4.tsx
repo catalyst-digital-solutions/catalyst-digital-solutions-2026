@@ -11,7 +11,7 @@ export default function ServicesV4() {
   <div style={{position:'relative',zIndex:'1',maxWidth:'1180px',margin:'0 auto'}}>
     <div style={{fontFamily:'\'JetBrains Mono\',monospace',fontSize:'13px',letterSpacing:'3px',textTransform:'uppercase',color:'#00d4ff'}}>What we build</div>
     <h1 style={{fontFamily:'\'Bebas Neue\',sans-serif',fontWeight:'400',textTransform:'uppercase',fontSize:'clamp(46px,5.6vw,92px)',lineHeight:'.9',letterSpacing:'1px',color:'#fafafa',margin:'18px 0 0',maxWidth:'900px',textWrap:'balance'}}>One growth engine. Seven working parts.</h1>
-    <p style={{fontSize:'clamp(16px,1.25vw,18px)',color:'#c8c8c8',lineHeight:'1.7',margin:'24px 0 0',maxWidth:'600px',textWrap:'pretty'}}>Every capability below is a system that keeps working after it's built. Here's the full inventory. How they work together is on the <a href="/pricing" style={{color:'#00d4ff',textDecoration:'none',borderBottom:'1px solid rgba(0,212,255,.4)'}}>pricing page</a>.</p>
+    <p style={{fontSize:'clamp(16px,1.25vw,18px)',color:'#c8c8c8',lineHeight:'1.7',margin:'24px 0 0',maxWidth:'600px',textWrap:'pretty'}}>Every capability below is a system that keeps working after it's built. Here's the full inventory.</p>
 
     
     <div style={{display:'flex',flexWrap:'wrap',gap:'10px',marginTop:'38px'}}>
@@ -103,10 +103,9 @@ export default function ServicesV4() {
   <div style={{position:'relative',zIndex:'1',maxWidth:'620px',margin:'0 auto',display:'flex',flexDirection:'column',alignItems:'center',gap:'18px'}}>
     <div style={{fontFamily:'\'JetBrains Mono\',monospace',fontSize:'13px',letterSpacing:'3px',textTransform:'uppercase',color:'#00d4ff'}}>Next step</div>
     <h2 style={{fontFamily:'\'Inter\',sans-serif',fontWeight:'700',fontSize:'clamp(26px,2.6vw,36px)',lineHeight:'1.25',color:'#fafafa',margin:'0',textWrap:'balance'}}>See the part your website plays in our online visibility plans...or just ask.</h2>
-    <p style={{fontSize:'clamp(15.5px,1.1vw,17px)',color:'#c8c8c8',lineHeight:'1.7',margin:'0',textWrap:'pretty'}}>Three tiers, transparent pricing, no contracts you can&apos;t get out of. Or start with a free audit and we&apos;ll tell you what you actually need. No strings.</p>
+    <p style={{fontSize:'clamp(15.5px,1.1vw,17px)',color:'#c8c8c8',lineHeight:'1.7',margin:'0',textWrap:'pretty'}}>No contracts you can&apos;t get out of. Start with a free audit and we&apos;ll tell you what you actually need. No strings.</p>
     <div style={{display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'16px',marginTop:'10px'}}>
-      <a href="/pricing" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:'10px',minHeight:'48px',fontFamily:'\'Inter\',sans-serif',fontSize:'16px',fontWeight:'600',color:'#fff',background:'linear-gradient(135deg,#8000ff,#5600ab)',border:'none',padding:'16px 30px',borderRadius:'11px',boxShadow:'0 10px 34px rgba(128,0,255,.4)',cursor:'pointer',textDecoration:'none'}}>See the Plans <span style={{fontSize:'18px'}}>→</span></a>
-      <a href="/contact" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:'10px',minHeight:'48px',fontFamily:'\'Inter\',sans-serif',fontSize:'16px',fontWeight:'600',color:'#fafafa',background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.18)',padding:'16px 28px',borderRadius:'11px',cursor:'pointer',textDecoration:'none'}}>Book a 20-Minute Call <span style={{fontSize:'18px'}}>→</span></a>
+      <a href="/contact" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:'10px',minHeight:'48px',fontFamily:'\'Inter\',sans-serif',fontSize:'16px',fontWeight:'600',color:'#fff',background:'linear-gradient(135deg,#8000ff,#5600ab)',border:'none',padding:'16px 30px',borderRadius:'11px',boxShadow:'0 10px 34px rgba(128,0,255,.4)',cursor:'pointer',textDecoration:'none'}}>Book a 20-Minute Call <span style={{fontSize:'18px'}}>→</span></a>
     </div>
   </div>
 </section>

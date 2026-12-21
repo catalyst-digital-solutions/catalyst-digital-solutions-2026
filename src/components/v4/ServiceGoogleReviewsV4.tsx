@@ -133,9 +133,6 @@ export default function ServiceGoogleReviewsV4() {
             <div style={{display:'flex',gap:'11px',alignItems:'flex-start'}}><span style={{color:'#00d4ff',fontSize:'14px',lineHeight:'1.6',flex:'none'}}>✓</span><span style={{fontSize:'14.5px',color:'#c8c8c8',lineHeight:'1.6',textWrap:'pretty'}}><strong style={{color:'#fafafa',fontWeight:'600'}}>Regular GBP posts</strong> — keeps your profile active, which Google rewards</span></div>
             <div style={{display:'flex',gap:'11px',alignItems:'flex-start'}}><span style={{color:'#00d4ff',fontSize:'14px',lineHeight:'1.6',flex:'none'}}>✓</span><span style={{fontSize:'14.5px',color:'#c8c8c8',lineHeight:'1.6',textWrap:'pretty'}}><strong style={{color:'#fafafa',fontWeight:'600'}}>Google Maps optimization</strong> — verified, complete, positioned to compete for the 3-pack</span></div>
           </div>
-          <div style={{display:'flex',justifyContent:'flex-end',marginTop:'26px'}}>
-            <a href="/pricing#foundation" className="ghost-program-btn">See the full Foundation program here.</a>
-          </div>
         </div>
 
         <div style={{position:'relative',display:'flex',flexDirection:'column',background:'linear-gradient(135deg,rgba(128,0,255,.13),rgba(255,255,255,.02) 58%)',border:'1px solid rgba(128,0,255,.42)',borderRadius:'18px',padding:'clamp(24px,3vw,36px)',boxShadow:'0 26px 70px rgba(0,0,0,.45),0 0 50px rgba(128,0,255,.1)'}}>
@@ -148,9 +145,6 @@ export default function ServiceGoogleReviewsV4() {
             <div style={{display:'flex',gap:'11px',alignItems:'flex-start'}}><span style={{color:'#b56bff',fontSize:'14px',lineHeight:'1.6',flex:'none'}}>✓</span><span style={{fontSize:'14.5px',color:'#c8c8c8',lineHeight:'1.6',textWrap:'pretty'}}><strong style={{color:'#fafafa',fontWeight:'600'}}>Local SEO + citations</strong> — the third-party mentions Google (and AI tools) use to confirm you're real and established, built as part of your SEO program</span></div>
             <div style={{display:'flex',gap:'11px',alignItems:'flex-start'}}><span style={{color:'#b56bff',fontSize:'14px',lineHeight:'1.6',flex:'none'}}>✓</span><span style={{fontSize:'14.5px',color:'#c8c8c8',lineHeight:'1.6',textWrap:'pretty'}}><strong style={{color:'#fafafa',fontWeight:'600'}}>Review monitoring</strong> — we watch every new review so nothing slips by</span></div>
           </div>
-          <div style={{display:'flex',justifyContent:'flex-end',marginTop:'26px'}}>
-            <a href="/pricing#framework" className="ghost-program-btn">See the full Framework program here.</a>
-          </div>
         </div>
 
         <div style={{position:'relative',display:'flex',flexDirection:'column',background:'rgba(255,255,255,.022)',border:'1px solid rgba(255,255,255,.1)',borderRadius:'18px',padding:'clamp(24px,3vw,36px)'}}>
@@ -162,9 +156,6 @@ export default function ServiceGoogleReviewsV4() {
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,300px),1fr))',gap:'12px 28px',marginTop:'22px'}}>
             <div style={{display:'flex',gap:'11px',alignItems:'flex-start'}}><span style={{color:'#00d4ff',fontSize:'14px',lineHeight:'1.6',flex:'none'}}>✓</span><span style={{fontSize:'14.5px',color:'#c8c8c8',lineHeight:'1.6',textWrap:'pretty'}}><strong style={{color:'#fafafa',fontWeight:'600'}}>Automated AI review generation</strong> — every finished job triggers a request by text, right when your client's happiest</span></div>
             <div style={{display:'flex',gap:'11px',alignItems:'flex-start'}}><span style={{color:'#00d4ff',fontSize:'14px',lineHeight:'1.6',flex:'none'}}>✓</span><span style={{fontSize:'14.5px',color:'#c8c8c8',lineHeight:'1.6',textWrap:'pretty'}}><strong style={{color:'#fafafa',fontWeight:'600'}}>Review response on autopilot</strong> — a professional reply to every review, good or bad, without you lifting a finger</span></div>
-          </div>
-          <div style={{display:'flex',justifyContent:'flex-end',marginTop:'26px'}}>
-            <a href="/pricing#landmark" className="ghost-program-btn">See the full Landmark program here.</a>
           </div>
         </div>
 

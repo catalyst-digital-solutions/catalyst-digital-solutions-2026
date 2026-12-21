@@ -188,7 +188,6 @@ export default function AboutV4() {
     <p style={{fontSize:'clamp(15.5px,1.1vw,17px)',color:'#c8c8c8',lineHeight:'1.7',margin:'0',textWrap:'pretty'}}>Tell me where you’re losing jobs. I’ll tell you straight whether we can fix it.</p>
     <div style={{display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'16px',marginTop:'10px'}}>
       <a href="/contact" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:'10px',minHeight:'48px',fontFamily:'\'Inter\',sans-serif',fontSize:'16px',fontWeight:'600',color:'#fff',background:'linear-gradient(135deg,#8000ff,#5600ab)',border:'none',padding:'16px 30px',borderRadius:'11px',boxShadow:'0 10px 34px rgba(128,0,255,.4)',cursor:'pointer',textDecoration:'none'}}>Book a 15-Minute Call <span style={{fontSize:'18px'}}>→</span></a>
-      <a href="/pricing" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:'10px',minHeight:'48px',fontFamily:'\'Inter\',sans-serif',fontSize:'16px',fontWeight:'600',color:'#fafafa',background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.18)',padding:'16px 28px',borderRadius:'11px',cursor:'pointer',textDecoration:'none'}}>See the Plans <span style={{fontSize:'18px'}}>→</span></a>
     </div>
     <p style={{fontSize:'13px',color:'#7f8896',margin:'4px 0 0'}}>Free, no obligation.</p>
   </div>

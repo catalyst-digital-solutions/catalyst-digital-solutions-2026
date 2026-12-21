@@ -652,7 +652,6 @@ export default function HomeV3() {
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "18px", marginTop: "clamp(28px,3.5vw,40px)" }}>
             <p style={{ fontSize: "clamp(15.5px,1.2vw,18px)", fontWeight: 600, color: "#fafafa", margin: 0, textWrap: "pretty" }}>Whatever you build &mdash; or want to build next &mdash; we can work with you.</p>
-            <Link href="/pricing" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "48px", fontFamily: "var(--font-inter), sans-serif", fontSize: "16px", fontWeight: 600, color: "#fafafa", background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.18)", padding: "14px 28px", borderRadius: "11px", textDecoration: "none" }}>See full pricing <span style={{ fontSize: "18px" }}>&rarr;</span></Link>
           </div>
         </div>
       </section>

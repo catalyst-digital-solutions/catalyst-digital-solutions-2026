@@ -126,9 +126,6 @@ export default function ServiceSeoV4() {
             <div style={{display:'flex',gap:'11px',alignItems:'flex-start'}}><span style={{color:'#00d4ff',fontSize:'14px',lineHeight:'1.6',flex:'none'}}>✓</span><span style={{fontSize:'14.5px',color:'#c8c8c8',lineHeight:'1.6',textWrap:'pretty'}}><strong style={{color:'#fafafa',fontWeight:'600'}}>On-page + technical SEO</strong> — the groundwork every ranking depends on</span></div>
             <div style={{display:'flex',gap:'11px',alignItems:'flex-start'}}><span style={{color:'#00d4ff',fontSize:'14px',lineHeight:'1.6',flex:'none'}}>✓</span><span style={{fontSize:'14.5px',color:'#c8c8c8',lineHeight:'1.6',textWrap:'pretty'}}><strong style={{color:'#fafafa',fontWeight:'600'}}>Google Business Profile setup</strong> — built out, not left half-empty</span></div>
           </div>
-          <div style={{display:'flex',justifyContent:'flex-end',marginTop:'26px'}}>
-            <a href="/pricing#foundation" className="ghost-program-btn">See the full Foundation program here.</a>
-          </div>
         </div>
 
         <div style={{position:'relative',display:'flex',flexDirection:'column',background:'linear-gradient(135deg,rgba(128,0,255,.13),rgba(255,255,255,.02) 58%)',border:'1px solid rgba(128,0,255,.42)',borderRadius:'18px',padding:'clamp(24px,3vw,36px)',boxShadow:'0 26px 70px rgba(0,0,0,.45),0 0 50px rgba(128,0,255,.1)'}}>
@@ -147,9 +144,6 @@ export default function ServiceSeoV4() {
             <span style={{fontFamily:'\'Bebas Neue\',sans-serif',fontSize:'30px',lineHeight:'.85',color:'#00d4ff',flex:'none'}}>42%</span>
             <span style={{fontSize:'13.5px',color:'#9aa3b0',lineHeight:'1.6',textWrap:'pretty'}}>of local search clicks go to the Local Pack alone. Miss it and those calls go to whoever's in it.</span>
           </div>
-          <div style={{display:'flex',justifyContent:'flex-end',marginTop:'26px'}}>
-            <a href="/pricing#framework" className="ghost-program-btn">See the full Framework program here.</a>
-          </div>
         </div>
 
         <div style={{position:'relative',display:'flex',flexDirection:'column',background:'rgba(255,255,255,.022)',border:'1px solid rgba(255,255,255,.1)',borderRadius:'18px',padding:'clamp(24px,3vw,36px)'}}>
@@ -160,9 +154,6 @@ export default function ServiceSeoV4() {
           </div>
           <div style={{marginTop:'22px'}}>
             <div style={{display:'flex',gap:'11px',alignItems:'flex-start'}}><span style={{color:'#00d4ff',fontSize:'14px',lineHeight:'1.6',flex:'none'}}>✓</span><span style={{fontSize:'14.5px',color:'#c8c8c8',lineHeight:'1.6',maxWidth:'760px',textWrap:'pretty'}}><strong style={{color:'#fafafa',fontWeight:'600'}}>Everything above</strong>, plus a steady stream of blog and video content written to be the exact source an AI cites when someone asks who's best in your trade and city</span></div>
-          </div>
-          <div style={{display:'flex',justifyContent:'flex-end',marginTop:'26px'}}>
-            <a href="/pricing#landmark" className="ghost-program-btn">See the full Landmark program here.</a>
           </div>
         </div>
 

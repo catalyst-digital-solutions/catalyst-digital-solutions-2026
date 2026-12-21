@@ -168,4 +168,7 @@ Contact form spam gate (Turnstile + link/555 rejection) before Signal. See `021-
 ## [2026-11-30] CG → Claude
 Unlisted read-only Atara Growth Retainer at `terms` `/atara/growth-retainer`. See `022-2026-11-30-atara-growth-retainer.md`. Mario approved production today.
 
+## [2026-12-21] CG → Claude
+Archived `/pricing` and disconnected `/trades` / getbranded / Super J from this site. See `023-2026-12-21-remove-pricing-superj.md` on `cursor/remove-pricing-superj-da65`. Not merged.
+
 

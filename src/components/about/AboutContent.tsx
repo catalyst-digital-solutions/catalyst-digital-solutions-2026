@@ -335,9 +335,6 @@ export default function AboutContent() {
             <Link href="/contact" className="cta-full" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "10px", minHeight: "48px", fontFamily: "var(--font-inter), sans-serif", fontSize: "16px", fontWeight: 600, color: "#fff", background: "linear-gradient(135deg,#8000ff,#5600ab)", border: "none", padding: "16px 30px", borderRadius: "11px", boxShadow: "0 10px 34px rgba(128,0,255,.4)", cursor: "pointer", textDecoration: "none" }}>
               Book a 15-Minute Call <span style={{ fontSize: "18px" }}>&rarr;</span>
             </Link>
-            <Link href="/pricing" className="cta-full" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "10px", minHeight: "48px", fontFamily: "var(--font-inter), sans-serif", fontSize: "16px", fontWeight: 600, color: "#fafafa", background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.18)", padding: "16px 28px", borderRadius: "11px", cursor: "pointer", textDecoration: "none" }}>
-              See the Plans <span style={{ fontSize: "18px" }}>&rarr;</span>
-            </Link>
           </div>
           <p style={{ fontSize: "13px", color: "#7f8896", margin: "4px 0 0" }}>Free, no obligation. You own everything we build.</p>
         </div>
